@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Five Stars - Primary 5 November Revision (Full App)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#e63946',
+              yellow: '#ffb703',
+              navy: '#1d3557',
+              blue: '#457b9d',
+              slate: '#f8f9fa',
+              accent: '#fb8500',
+              green: '#2a9d8f'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif; transition: background-color 0.25s ease, color 0.25s ease; }
+    .en-font { font-family: 'Inter', sans-serif; direction: ltr; display: inline-block; }
+    .en-block { font-family: 'Inter', sans-serif; direction: ltr; text-align: left; }
+    .tab-active { border-bottom: 4px solid #ffb703; color: #1d3557; font-weight: 800; background-color: #ffffff; }
+    .dark .tab-active { border-bottom: 4px solid #ffb703; color: #ffb703; font-weight: 800; background-color: #1e293b; }
+    .nav-btn-active { bg-brand-yellow text-brand-navy font-bold shadow-md; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <script>
+    // Apply dark mode early to avoid flash
+    (function() {
+      const savedTheme = localStorage.getItem('fiveStarsTheme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- TOP BRANDING HEADER -->
+  <header class="bg-gradient-to-l from-slate-900 via-brand-navy to-slate-900 text-white shadow-xl relative overflow-hidden border-b-4 border-brand-yellow">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 sm:gap-4 w-full lg:w-auto">
+        <div class="bg-slate-800/90 p-2 sm:p-2.5 rounded-2xl shadow-lg text-center border-2 border-brand-yellow min-w-[60px] sm:min-w-[72px] shrink-0">
+          <i class="fa-solid fa-star text-brand-yellow text-2xl sm:text-3xl"></i>
+          <span class="block text-[9px] sm:text-[10px] font-black text-white mt-0.5 tracking-wider">FIVE STARS</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <span class="bg-brand-red text-white text-[10px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full font-bold">مراجعة نوفمبر الرسمية</span>
+            <span class="bg-brand-yellow text-brand-navy text-[10px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-full font-bold">الصف الخامس الابتدائي</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl md:text-3xl font-black mt-1 leading-snug">
+            مراجعة الإنجليزي الشاملة <span class="en-font text-brand-yellow font-bold">Five Stars</span>
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm line-clamp-2 sm:line-clamp-none">الوحدة 4 و 5 - جميع الكلمات والقواعد والاختبار الشامل لنظام المائة بالمائة</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Theme Toggle + Final Exam Result Quick Badge -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+        <button id="theme-toggle-btn" onclick="toggleTheme()" type="button" class="bg-slate-800/90 hover:bg-slate-700 text-brand-yellow border border-brand-yellow/40 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-md shrink-0">
+          <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+          <span id="theme-label">الوضع النهاري</span>
+        </button>
+
+        <div class="bg-white/10 backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border border-white/20 flex items-center justify-around sm:justify-center gap-4 sm:gap-5 flex-1 sm:flex-initial">
+          <div class="text-center">
+            <span class="text-[10px] sm:text-[11px] text-slate-300 block">حالة الاختبار</span>
+            <span id="exam-status-text" class="text-sm sm:text-base font-extrabold text-brand-yellow">جاري الحل...</span>
+          </div>
+          <div class="h-8 w-[1px] bg-white/20"></div>
+          <div class="text-center">
+            <span class="text-[10px] sm:text-[11px] text-slate-300 block">النتيجة النهائية</span>
+            <span id="final-score-header" class="text-xl sm:text-2xl font-black text-white">-- %</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="bg-slate-900/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-2 sm:px-4">
+      <div class="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-2 py-2 text-xs sm:text-sm font-bold text-slate-300">
+        <button onclick="switchTab('vocab')" id="tab-vocab" class="tab-btn tab-active px-3 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-2 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-book-bookmark text-sky-400"></i> 1. المفردات والأفعال
+        </button>
+        <button onclick="switchTab('sentences')" id="tab-sentences" class="tab-btn px-3 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-2 whitespace-nowrap shrink-0 hover:bg-slate-800">
+          <i class="fa-solid fa-list-check text-amber-400"></i> 2. أهم الجمل والقصص
+        </button>
+        <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn px-3 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-2 whitespace-nowrap shrink-0 hover:bg-slate-800">
+          <i class="fa-solid fa-wand-magic-sparkles text-rose-400"></i> 3. القواعد (In, On, At والمقارنة)
+        </button>
+        <button onclick="switchTab('exam')" id="tab-exam" class="tab-btn px-3 sm:px-4 py-2.5 rounded-xl transition flex items-center gap-2 whitespace-nowrap shrink-0 bg-amber-500/15 text-amber-300 border border-amber-400/40 hover:bg-amber-500/25">
+          <i class="fa-solid fa-graduation-cap text-brand-yellow"></i> 4. الاختبار الشامل والتسليم النهائي (100%)
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex-grow w-full space-y-6 sm:space-y-8">
+
+    <!-- 1. SECTION: VOCABULARY & VERBS -->
+    <section id="sec-vocab" class="tab-content space-y-6 sm:space-y-8">
+      
+      <!-- Unit 4 Vocab Header -->
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-4 mb-5 sm:mb-6 gap-2">
+          <div>
+
+          </div>
+          <span class="text-xs font-bold text-slate-300 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 shrink-0">صفحة 36 بالفايل</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-6 sm:mb-8" id="u4-words-grid"></div>
+
+        <h3 class="text-base sm:text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-arrow-right-arrow-left text-rose-400"></i> أفعال الوحدة 4 (Regular & Irregular Verbs)
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700">
+            <h4 class="font-bold text-sky-300 mb-3 text-center text-sm sm:text-base">أفعال منتظمة (Regular Verbs)</h4>
+            <div id="u4-reg-verbs" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+          <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700">
+            <h4 class="font-bold text-amber-300 mb-3 text-center text-sm sm:text-base">أفعال غير منتظمة (Irregular Verbs)</h4>
+            <div id="u4-irreg-verbs" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit 5 Vocab Header -->
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-800 pb-4 mb-5 sm:mb-6 gap-2">
+          <div>
+
+          </div>
+          <span class="text-xs font-bold text-slate-300 bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 shrink-0">صفحة 44 بالفايل</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-6 sm:mb-8" id="u5-words-grid"></div>
+        <h3 class="text-base sm:text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-amber-400"></i> تعاريف الوحدة 5 المعتمدة (Definitions)
+        </h3>
+        <div id="u5-definitions" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4"></div>
+        <h3 class="text-base sm:text-lg font-bold text-white mt-6 mb-4">أفعال الوحدة 5 (Regular & Irregular Verbs)</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700">
+            <h4 class="font-bold text-sky-300 mb-3 text-center">أفعال منتظمة (Regular Verbs)</h4>
+            <div id="u5-reg-verbs" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+          <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700">
+            <h4 class="font-bold text-amber-300 mb-3 text-center">أفعال غير منتظمة (Irregular Verbs)</h4>
+            <div id="u5-irreg-verbs" class="space-y-2 text-xs sm:text-sm"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION: KEY SENTENCES & STORIES -->
+    <section id="sec-sentences" class="tab-content hidden space-y-6 sm:space-y-8">
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800">
+        <h2 class="text-lg sm:text-2xl font-black text-white mb-5 sm:mb-6 flex items-center gap-2 border-b border-slate-800 pb-3">
+          <i class="fa-solid fa-star text-brand-yellow"></i> أهم جمل الوحدة الرابعة (صفحة 37)
+        </h2>
+        <div class="space-y-3" id="u4-sentences-list"></div>
+      </div>
+
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800">
+        <h2 class="text-lg sm:text-2xl font-black text-white mb-5 sm:mb-6 flex items-center gap-2 border-b border-slate-800 pb-3">
+          <i class="fa-solid fa-star text-brand-yellow"></i> أهم جمل الوحدة الخامسة وقصة الحفار الصغير (صفحة 45)
+        </h2>
+        <div class="space-y-3" id="u5-sentences-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION: GRAMMAR EXPLANATIONS -->
+    <section id="sec-grammar" class="tab-content hidden space-y-6 sm:space-y-8">
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800 space-y-6">
+        <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+          <i class="fa-solid fa-clock text-rose-400"></i> 1. حروف الجر الخاصة بالوقت (Prepositions of time: on, at, in)
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-rose-950/40 p-4 sm:p-5 rounded-2xl border-2 border-rose-500/30">
+            <h3 class="text-xl font-extrabold text-rose-400 en-font">ON</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">تستخدم مع أيام الأسبوع والأيام المميزة والتاريخ المحدد باليوم:</p>
+            <p class="en-block text-xs font-bold text-slate-100 mt-3 bg-slate-950/80 p-3 rounded-xl border border-rose-500/20">on Tuesday / on 6th March / on my birthday / on Saturdays</p>
+          </div>
+          <div class="bg-amber-950/40 p-4 sm:p-5 rounded-2xl border-2 border-amber-500/30">
+            <h3 class="text-xl font-extrabold text-amber-400 en-font">AT</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">تستخدم قبل الساعات، أوقات الوجبات، وفي الليل وفي هذه اللحظة:</p>
+            <p class="en-block text-xs font-bold text-slate-100 mt-3 bg-slate-950/80 p-3 rounded-xl border border-amber-500/20">at 3 o'clock / at noon / at night / at lunchtime / at 6 a.m.</p>
+          </div>
+          <div class="bg-sky-950/40 p-4 sm:p-5 rounded-2xl border-2 border-sky-500/30">
+            <h3 class="text-xl font-extrabold text-sky-400 en-font">IN</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2">تستخدم قبل القرون، السنوات، فصول السنة، الشهور، وفترات اليوم:</p>
+            <p class="en-block text-xs font-bold text-slate-100 mt-3 bg-slate-950/80 p-3 rounded-xl border border-sky-500/20">in 2022 / in summer / in January / in the morning / in the afternoon</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 p-4 sm:p-6 md:p-8 rounded-3xl shadow-lg border border-slate-800 space-y-6">
+        <h2 class="text-lg sm:text-2xl font-black text-white flex items-center gap-2 border-b border-slate-800 pb-3">
+          <i class="fa-solid fa-scale-balanced text-amber-400"></i> 2. المقارنة بين اثنين (Comparatives)
+        </h2>
+        <div class="bg-slate-800/70 p-4 sm:p-5 rounded-2xl border border-slate-700 space-y-3 text-xs sm:text-sm">
+          <p class="font-bold text-slate-200">• الصفات القصيرة: <span class="en-font text-rose-400">Adjective + er + than</span> (مثال: Gold is cheaper than diamond)</p>
+          <p class="font-bold text-slate-200">• الصفات الطويلة: <span class="en-font text-sky-400">more / less + Adjective + than</span> (مثال: Diamond is more valuable than gold)</p>
+          <p class="font-bold text-slate-200">• الصفات الشاذة: <span class="en-font text-emerald-400">good &rarr; better than</span> | <span class="en-font text-rose-400">bad &rarr; worse than</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION: FULL COMPREHENSIVE EXAM (NON-INSTANT / SUBMIT SYSTEM) -->
+    <section id="sec-exam" class="tab-content hidden space-y-6 sm:space-y-8">
+      
+      <!-- EXAM INTRO HEADER -->
+      <div class="bg-gradient-to-l from-slate-800 via-brand-navy to-slate-900 text-white p-5 sm:p-8 rounded-3xl shadow-xl border border-slate-700 space-y-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="bg-brand-yellow text-brand-navy text-xs font-black px-3 py-1 rounded-full">نظام الإجابة والتسليم النهائي</span>
+          <span class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full">بدون تصحيح فوري</span>
+        </div>
+        <h2 class="text-xl sm:text-3xl font-black">الاختبار النهائي لكتاب Five Stars - شهر نوفمبر</h2>
+        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">الأسئلة والمفردات مأخوذة من مراجعة نوفمبر Five Stars للوحدتين الرابعة والخامسة. قم بإجابة جميع أسئلة الاختيارات، أكمل النص، القواعد، الترتيب، وعلامات الترقيم. اضغط على زر <strong class="text-brand-yellow">"تسليم الاختبار والحصول على النتيجة (100%)"</strong> بالأسفل للحصول على النتيجة الشاملة بالدرجة والنسبة المئوية (100%) وتبيان الأخطاء.</p>
+      </div>
+
+      <!-- EXAM REPORT MODAL / CARD CONTAINER (DISPLAYED AFTER SUBMISSION) -->
+      <div id="exam-result-report" class="hidden bg-slate-900 p-4 sm:p-8 rounded-3xl shadow-xl border-4 border-brand-yellow space-y-6">
+        <div class="text-center space-y-2 border-b border-slate-800 pb-6">
+          <span id="result-rating-badge" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-emerald-500/20 text-emerald-300">ممتاز!</span>
+          <h3 class="text-2xl sm:text-3xl font-black text-white mt-2">تقرير النتيجة النهائية للاختبار</h3>
+          <div class="flex justify-center items-baseline gap-2 mt-4 flex-wrap">
+            <span id="report-score-num" class="text-4xl sm:text-5xl font-black text-rose-400">0</span>
+            <span class="text-slate-400 text-lg sm:text-xl font-bold">/ <span id="report-total-num">0</span></span>
+            <span id="report-percentage" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mr-2">(0%)</span>
+          </div>
+          <p id="report-feedback-msg" class="text-xs sm:text-sm text-slate-300 font-bold mt-2"></p>
+        </div>
+
+        <h4 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-emerald-400"></i> تفاصيل الإجابات والتصحيح الدقيق:
+        </h4>
+        <div id="report-details-list" class="space-y-3 sm:space-y-4"></div>
+      </div>
+
+      <!-- EXAM FORM QUESTIONS -->
+      <form id="full-exam-form" onsubmit="event.preventDefault(); submitFinalExam();" class="space-y-6 sm:space-y-8">
+        
+        <!-- QUESTION PART 1: LISTENING (T/F) -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال الأول: أسئلة الاستماع (True / False)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">24 درجة</span>
+          </h3>
+          <div id="exam-listening-container" class="space-y-5"></div>
+        </div>
+
+        <!-- QUESTION PART 2: COMPLETE THE TEXT -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال الثاني: إكمال النصوص من الصندوق (Complete text)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">13 درجة</span>
+          </h3>
+          <div id="exam-complete-container" class="space-y-5"></div>
+        </div>
+
+        <!-- QUESTION PART 3: GRAMMAR BRACKETS (IN/ON/AT & COMPARATIVES) -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال الثالث: تصحيح ما بين القوسين (Grammar Brackets)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">15 درجة</span>
+          </h3>
+          <div id="exam-grammar-container" class="space-y-3 sm:space-y-4"></div>
+        </div>
+
+        <!-- QUESTION PART 4: MCQs -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال الرابع: اختر الإجابة الصحيحة (Choose the correct answer)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">61 درجة</span>
+          </h3>
+          <div id="exam-mcq-container" class="space-y-3 sm:space-y-4"></div>
+        </div>
+
+        <!-- QUESTION PART 5: REORDER SENTENCES -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال الخامس: الترتيب الصحيح للجمل (Reorder sentences)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">10 درجات</span>
+          </h3>
+          <div id="exam-reorder-container" class="space-y-3 sm:space-y-4"></div>
+        </div>
+
+        <!-- QUESTION PART 6: PUNCTUATION (INTELLIGENT PUNCTUATION CHECKING) -->
+        <div class="bg-slate-900 p-4 sm:p-6 rounded-3xl shadow-lg border border-slate-800 space-y-5">
+          <h3 class="text-base sm:text-xl font-black text-white border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <span>السؤال السادس: علامات الترقيم (Punctuate the following)</span>
+            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full font-bold border border-slate-700">10 درجات</span>
+          </h3>
+          <p class="text-xs text-slate-400 font-bold">ملاحظة: تأكد من كتابة الحروف الكبيرة (Capital Letters)، الفواصل (Commas)، النقاط (.) وعلامات الاستفهام (?) بشكل دقيق.</p>
+          <div id="exam-punct-container" class="space-y-3 sm:space-y-4"></div>
+        </div>
+
+        <!-- SUBMIT BUTTON BAR -->
+        <div class="bg-slate-900 p-5 sm:p-6 rounded-3xl shadow-xl border-2 border-brand-yellow text-center space-y-3">
+          <button type="submit" class="w-full sm:w-auto bg-brand-red text-white text-base sm:text-lg font-black px-6 sm:px-10 py-3.5 sm:py-4 rounded-2xl shadow-lg hover:bg-red-700 transition transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-paper-plane ml-2"></i> تسليم الاختبار والحصول على النتيجة (100%)
+          </button>
+          <p class="text-xs text-slate-400 font-bold">عند الضغط، سيتم إنهاء الامتحان واحتساب الدرجات مع تقديم تقرير مفصل بالأخطاء والإجابات النموذجية.</p>
+        </div>
+
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 py-6 sm:py-8 text-center text-xs sm:text-sm border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <div class="flex justify-center items-center gap-2 text-brand-yellow font-bold text-sm sm:text-base">
+        <i class="fa-solid fa-star"></i> Five Stars In English - Primary 5 <i class="fa-solid fa-star"></i>
+      </div>
+      <p>مؤسسة فايف ستارز للطباعة والنشر - مراجعة شهر نوفمبر الشاملة</p>
+      <p class="text-xs text-slate-500">للدعم الفني: 01011995631 | لطلب الكميات: 01010935031</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT EXAM & SUBMISSION ENGINE -->
+  <script>
+    // --- DATA STRUCTURES FROM PDF ---
+    const unit4Vocab = [
+      { en: "neighborhood", ar: "حي - جيرة" },
+      { en: "restaurant", ar: "مطعم" },
+      { en: "bakery", ar: "مخبز" },
+      { en: "coffee shop", ar: "مقهى" },
+      { en: "club", ar: "نادي" },
+      { en: "places", ar: "أماكن" },
+      { en: "grocery", ar: "بقالة" },
+      { en: "bread", ar: "خبز" },
+      { en: "dinner", ar: "عشاء" },
+      { en: "cake", ar: "كعكة" },
+      { en: "community", ar: "مجتمع" },
+      { en: "community center", ar: "مركز مجتمعي" },
+      { en: "cottage", ar: "كوخ" },
+      { en: "fields", ar: "حقول" },
+      { en: "hill", ar: "تل" },
+      { en: "farmer", ar: "فلاح" },
+      { en: "air", ar: "هواء" },
+      { en: "market", ar: "سوق" },
+      { en: "stars", ar: "نجوم" },
+      { en: "city life", ar: "حياة المدينة" },
+      { en: "at night", ar: "بالليل" },
+      { en: "activities", ar: "أنشطة" },
+      { en: "building", ar: "مبنى" },
+      { en: "steel", ar: "صلب" },
+      { en: "barn", ar: "حظيرة" },
+      { en: "technology", ar: "تكنولوجيا" },
+      { en: "roads", ar: "طرق" },
+      { en: "energy", ar: "طاقة" },
+      { en: "green areas", ar: "مساحات خضراء" },
+      { en: "floor", ar: "طابق" },
+      { en: "crowding", ar: "حشد - زحمة" },
+      { en: "government", ar: "حكومة" },
+      { en: "office", ar: "مكتب" },
+      { en: "Africa", ar: "أفريقيا" },
+      { en: "Iconic Tower", ar: "البرج الأيقوني" },
+      { en: "smart", ar: "ذكي" },
+      { en: "powerful", ar: "قوي" },
+      { en: "airport", ar: "مطار" },
+      { en: "modern", ar: "حديث" }
+    ]
+
+    const u4RegVerbs = [
+      { pres: "relax", past: "relaxed", ar: "يسترخي" },
+      { pres: "want", past: "wanted", ar: "يريد" },
+      { pres: "train", past: "trained", ar: "يتدرب" },
+      { pres: "live", past: "lived", ar: "يعيش" },
+      { pres: "work", past: "worked", ar: "يعمل" },
+      { pres: "walk", past: "walked", ar: "يمشي" },
+      { pres: "help", past: "helped", ar: "يساعد" },
+      { pres: "reduce", past: "reduced", ar: "يقلل" },
+      { pres: "design", past: "designed", ar: "يصمم" },
+      { pres: "manage", past: "managed", ar: "يدير" }
+    ];
+
+    const u4IrregVerbs = [
+      { pres: "go", past: "went", ar: "يذهب" },
+      { pres: "buy", past: "bought", ar: "يشترى" },
+      { pres: "drink", past: "drank", ar: "يشرب" },
+      { pres: "meet", past: "met", ar: "يقابل" },
+      { pres: "feed", past: "fed", ar: "يطعم" },
+      { pres: "keep", past: "kept", ar: "يحافظ" },
+      { pres: "come", past: "came", ar: "يأتي" },
+      { pres: "build", past: "built", ar: "يبني" },
+      { pres: "find", past: "found", ar: "يجد" }
+    ];
+
+    const unit5Vocab = [
+      { en: "natural resources", ar: "موارد طبيعية" },
+      { en: "sunlight", ar: "ضوء الشمس" },
+      { en: "fossil fuel", ar: "وقود حفري" },
+      { en: "soil", ar: "تربة" },
+      { en: "minerals", ar: "معادن" },
+      { en: "wind", ar: "رياح" },
+      { en: "Nile River", ar: "نهر النيل" },
+      { en: "drinking", ar: "الشرب" },
+      { en: "farming", ar: "الزراعة" },
+      { en: "electricity", ar: "كهرباء" },
+      { en: "company", ar: "شركة" },
+      { en: "cotton", ar: "قطن" },
+      { en: "jewelry", ar: "مجوهرات" },
+      { en: "diamond", ar: "ماسة" },
+      { en: "rare minerals", ar: "معادن نادرة" },
+      { en: "copper", ar: "نحاس" },
+      { en: "wires", ar: "أسلاك" },
+      { en: "tools", ar: "أدوات" },
+      { en: "pipes", ar: "مواسير" },
+      { en: "Eastern Desert", ar: "الصحراء الشرقية" },
+      { en: "miners", ar: "عمال المناجم" },
+      { en: "renewable", ar: "متجدد" },
+      { en: "non-renewable", ar: "غير متجدد" },
+      { en: "hidden", ar: "مختبئ" },
+      { en: "precious", ar: "نفيس" },
+      { en: "thirsty", ar: "عطشان" },
+      { en: "dirty", ar: "متسخ" },
+      { en: "still", ar: "ساكن" },
+      { en: "bath", ar: "طريق" },
+      { en: "size", ar: "حجم" },
+      { en: "again", ar: "مرة أخرى" },
+      { en: "rain", ar: "مطر" },
+      { en: "search for", ar: "يبحث عن" },
+      { en: "part", ar: "جزء" },
+      { en: "lake", ar: "بحيرة" },
+      { en: "ocean", ar: "محيط" },
+      { en: "shape", ar: "شكل" },
+      { en: "crown", ar: "تاج" },
+      { en: "ring", ar: "خاتم" },
+      { en: "valuable", ar: "قيم" },
+      { en: "soft", ar: "ناعم" }
+    ]
+
+    const u5RegVerbs = [
+      { pres: "use", past: "used", ar: "يستخدم" },
+      { pres: "form", past: "formed", ar: "يشكل" },
+      { pres: "waste", past: "wasted", ar: "يهدر" },
+      { pres: "survive", past: "survived", ar: "ينجو / يعيش" },
+      { pres: "ask", past: "asked", ar: "يسأل" },
+      { pres: "admire", past: "admired", ar: "يعجب بـ" },
+      { pres: "sail", past: "sailed", ar: "يبحر" },
+      { pres: "smile", past: "smiled", ar: "يبتسم" },
+      { pres: "load", past: "loaded", ar: "يشحن" },
+      { pres: "bother", past: "bothered", ar: "يضايق" }
+    ];
+
+    const u5IrregVerbs = [
+      { pres: "find", past: "found", ar: "يجد" },
+      { pres: "get", past: "got", ar: "يحصل على" },
+      { pres: "make", past: "made", ar: "يصنع" },
+      { pres: "fly", past: "flew", ar: "يطير" },
+      { pres: "eat", past: "ate", ar: "يأكل" },
+      { pres: "come", past: "came", ar: "يأتي" },
+      { pres: "get stuck", past: "got stuck", ar: "يعلق" },
+      { pres: "find out", past: "found out", ar: "يكتشف" },
+      { pres: "understand", past: "understood", ar: "يفهم" },
+      { pres: "let", past: "let", ar: "يسمح" }
+    ];
+
+    const unit5Definitions = [
+      { term: "natural resources", def: "things from nature that help us live", ar: "أشياء من الطبيعة تساعدنا على الحياة" },
+      { term: "fertile", def: "land with rich soil to grow food", ar: "أرض ذات تربة غنية لزراعة المحاصيل" },
+      { term: "minerals", def: "crystals and metals, like gold and copper", ar: "بلورات ومعادن مثل الذهب والنحاس" },
+      { term: "electricity", def: "the energy used to power homes and machines", ar: "الطاقة المستخدمة لتشغيل المنازل والآلات" },
+      { term: "cotton", def: "soft, white plant that is used to make fabric", ar: "نبات أبيض ناعم يستخدم لصنع القماش" },
+      { term: "cargo", def: "goods which are carried by a large ship", ar: "بضائع تنقلها سفينة كبيرة" },
+      { term: "digger", def: "a machine or tool used for digging", ar: "آلة أو أداة تستخدم للحفر" },
+      { term: "give up", def: "to stop trying", ar: "التوقف عن المحاولة / الاستسلام" }
+    ];
+
+    const unit4Sentences = [
+      { en: "At the theme park, you can go on rides.", ar: "في مدينة الملاهي، يمكنك الاستمتاع بالألعاب." },
+      { en: "If you want to buy groceries, go to the supermarket.", ar: "إذا كنت ترغب بشراء البقالة، فاذهب إلى السوبر ماركت." },
+      { en: "The club is a fun place to play sports.", ar: "النادي مكان ممتع لممارسة الرياضة." },
+      { en: "I go to the restaurant to eat dinner.", ar: "أذهب إلى المطعم لتناول العشاء." },
+      { en: "You can buy bread and cakes at the bakery.", ar: "يمكنك شراء الخبز والكعك من المخبز." },
+      { en: "People relax and drink coffee at the coffee shop.", ar: "يسترخي الناس ويشربون القهوة في المقهى." },
+      { en: "I live in a small village with green fields, tall trees, and quiet hills.", ar: "أعيش في قرية صغيرة ذات حقول خضراء وأشجار عالية وتلال هادئة." },
+      { en: "The New Administrative Capital is 45 km east of Cairo.", ar: "تقع العاصمة الإدارية الجديدة على بعد 45 كيلومتراً شرق القاهرة." },
+      { en: "It's a new city that helps reduce crowding in Cairo.", ar: "إنها مدينة جديدة تساعد على تقليل الازدحام في القاهرة." },
+      { en: "The Iconic Tower is 385 meters high and has 80 floors.", ar: "يبلغ ارتفاع البرج الأيقوني 385 متراً ويتكون من 80 طابقاً." }
+    ];
+
+    const unit5Sentences = [
+      { en: "Natural resources are things we find in nature, like water and trees.", ar: "الموارد الطبيعية هي ما نجده في الطبيعة، كالماء والأشجار." },
+      { en: "The Nile River provides water for drinking and farming.", ar: "يوفر نهر النيل الماء للشرب والزراعة." },
+      { en: "Gold is used for coins and jewelry.", ar: "يستخدم الذهب في صناعة العملات والمجوهرات." },
+      { en: "Diamond is rare and very valuable.", ar: "الماس نادر وثمين للغاية." },
+      { en: "Copper is used for wires, pipes, and tools.", ar: "يستخدم النحاس في صناعة الأسلاك والأنابيب والأدوات." },
+      { en: "The little digger worked hard, cleared the mud, and freed the ship.", ar: "عمل الحفار الصغير بجد، وأزال الوحل، وحرر السفينة." },
+      { en: "Size doesn't matter. What matters is using your strength to help others.", ar: "الحجم لا يهم. المهم هو استخدام قوتك لمساعدة الآخرين." },
+      { en: "Water is essential for life.", ar: "الماء ضروري للحياة." }
+    ];
+
+    const listeningData = [
+      {
+        title: "نص الاستماع الأول (Adel & Tamer)",
+        text: "Tamer and Adel live in a nice neighborhood. Adel likes going to the club to play sports and video games with his friends. Tamer enjoys visiting the supermarket with his family and trying new restaurants. Adel prefers relaxing in a coffee shop, but Tamer wants fresh bread from the bakery near the park. They decide to go together in the afternoon.",
+        questions: [
+          { q: "Adel likes going to the club to play sports.", ans: "T" },
+          { q: "Tamer never goes to the supermarket with his family.", ans: "F" },
+          { q: "Adel enjoys spending time in a coffee shop.", ans: "T" },
+          { q: "Tamer wants fresh bread from a bakery near the park.", ans: "T" }
+        ]
+      },
+      {
+        title: "نص الاستماع الثاني (Village Life)",
+        text: "I live in a small village with green fields, tall trees, and quiet hills. The people are friendly, and the village is full of life. My family and I live in a cozy cottage near the community center. Every morning, I hear birds singing and see farmers working in the fields. The air is fresh, and everything feels calm.",
+        questions: [
+          { q: "The writer lives in a small village with green fields and tall trees.", ans: "T" },
+          { q: "The writer's cottage is far away from the community center.", ans: "F" },
+          { q: "The writer hears birds singing every morning.", ans: "T" },
+          { q: "Farmers work in the fields near the writer's home.", ans: "T" }
+        ]
+      },
+      {
+        title: "نص الاستماع الثالث (New Administrative Capital)",
+        text: "My family and I live in the New Administrative Capital, a modern city 45 km east of Cairo. It helps reduce crowding in Cairo and uses smart technology to manage roads, water, and energy. The city has many green areas, government offices, and important buildings. It even has the Iconic Tower, the tallest building in Africa, and a new airport.",
+        questions: [
+          { q: "The New Administrative Capital is located 45 km east of Cairo.", ans: "T" },
+          { q: "The city does not use any modern technology to manage services.", ans: "F" },
+          { q: "The Iconic Tower is the tallest building in Africa.", ans: "T" },
+          { q: "The city has many green areas and a new airport.", ans: "T" }
+        ]
+      }
+    ];
+
+    const completeTextsData = [
+      {
+        box: ["restaurant", "club", "bakery", "coffee shop", "supermarket"],
+        text: "Yesterday, I went to the [1] to buy some bread, then visited a [2] for a cup of tea. In the evening, my friends and I met at a sports [3] later we had dinner at a nice [4].",
+        answers: { "1": "bakery", "2": "coffee shop", "3": "club", "4": "restaurant" }
+      },
+      {
+        box: ["animals", "meeting", "field", "cottages", "square"],
+        text: "In the village [1], people gathered for a friendly [2] while the [3] wandered nearby. We walked past charming [4] and saw a wide green [5] stretching toward the hills.",
+        answers: { "1": "square", "2": "meeting", "3": "animals", "4": "cottages", "5": "field" }
+      },
+      {
+        box: ["steel", "government", "Capital", "reducing crowding", "Iconic Tower"],
+        text: "The New Administrative [1] is a very smart city designed for the future. It helps in [2] in Cairo. Many [3] offices will move there. The famous [4] will be built using strong [5].",
+        answers: { "1": "Capital", "2": "reducing crowding", "3": "government", "4": "Iconic Tower", "5": "steel" }
+      }
+    ];
+
+    const grammarPrepSentences = [
+      { text: "We always have lunch (on) the afternoon.", ans: "in" },
+      { text: "The meeting will start (on) 9 o'clock.", ans: "at" },
+      { text: "She was born (on) March.", ans: "in" },
+      { text: "We will travel (at) the 15th of August.", ans: "on" },
+      { text: "My family moved to this city (on) 2010.", ans: "in" },
+      { text: "I travel to Aswan (on) February.", ans: "in" },
+      { text: "My dad watches TV (on) night.", ans: "at" },
+      { text: "We go to the club (in) Fridays.", ans: "on" },
+      { text: "Salma was born (at) 2012.", ans: "in" },
+      { text: "My sister's birthday is (in) May 17th.", ans: "on" }
+    ];
+
+    const grammarCompSentences = [
+      { text: "Gold is (more cheap) than diamond.", ans: "cheaper" },
+      { text: "This book is (more good) than the movie.", ans: "better" },
+      { text: "My new phone is (expensiver) than my old one.", ans: "more expensive" },
+      { text: "The lion is (more strong) than the fox.", ans: "stronger" },
+      { text: "She is (more happy) today than yesterday.", ans: "happier" }
+    ];
+
+    const mcqQuestionsData = [
+      { q: "You can buy fresh bread and cakes from the ..........", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "bakery" },
+      { q: "He trains three times a week at the fitness ..........", opts: ["theme park", "coffee shop", "club", "bakery"], ans: "club" },
+      { q: "Our family had dinner together at a nice Italian ..........", opts: ["restaurant", "supermarket", "coffee shop", "bakery"], ans: "restaurant" },
+      { q: "The kids had fun on the water rides at the ..........", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "theme park" },
+      { q: "You can go to the .......... to buy groceries.", opts: ["supermarket", "theme park", "club", "bakery"], ans: "supermarket" },
+      { q: "The .......... sells fresh bread every morning.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "bakery" },
+      { q: "The .......... serves delicious pasta dishes.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "restaurant" },
+      { q: "We joined a sports .......... in our town.", opts: ["club", "coffee shop", "theme park", "bakery"], ans: "club" },
+      { q: "The .......... smells sweet and warm.", opts: ["club", "restaurant", "theme park", "bakery"], ans: "bakery" },
+      { q: "I love buying cakes from the ..........", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "bakery" },
+      { q: "The New Administrative Capital will help .......... in Cairo.", opts: ["reduce crowding", "increase traffic", "cause flooding", "block roads"], ans: "reduce crowding" },
+      { q: "The city is designed as a .......... place with advanced technology.", opts: ["very smart", "very old", "poorly planned", "unsafe"], ans: "very smart" },
+      { q: "Many ministries and .......... will be relocated to the New Administrative Capital.", opts: ["government offices", "football stadiums", "beaches", "farms"], ans: "government offices" },
+      { q: "The tallest building in Africa, the .........., will be a landmark in the New Administrative Capital.", opts: ["Iconic Tower", "Eiffel Tower", "Clock Tower", "Leaning Tower"], ans: "Iconic Tower" },
+      { q: "The new city's bridges and skyscrapers are built with strong ..........", opts: ["steel", "glass", "clay", "wood"], ans: "steel" },
+      { q: "We had lunch at a small ..........", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "restaurant" },
+      { q: "At the .........., you can go on rides.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "theme park" },
+      { q: "The .......... is a fun place to play sports.", opts: ["club", "coffee shop", "theme park", "bakery"], ans: "club" },
+      { q: "I go to the .......... to eat dinner.", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "restaurant" },
+      { q: "I love the smell of fresh bread when I pass by the ..........", opts: ["club", "coffee shop", "theme park", "bakery"], ans: "bakery" },
+      { q: "People relax and drink coffee at the ..........", opts: ["restaurant", "coffee shop", "theme park", "bakery"], ans: "coffee shop" },
+      { q: "I live in a small .......... with green fields.", opts: ["city", "town", "village", "square"], ans: "village" },
+      { q: "........... work in the fields all day.", opts: ["Farmers", "Teachers", "Vets", "Nurses"], ans: "Farmers" },
+      { q: "You can enjoy .......... air in the village.", opts: ["bad", "fresh", "polluted", "toxic"], ans: "fresh" },
+      { q: "The main square is a very .......... place in town.", opts: ["calm", "busy", "quiet", "free"], ans: "busy" },
+      { q: "Farmers keep cows, sheep, and chickens in the ..........", opts: ["house", "cottage", "barn", "club"], ans: "barn" },
+      { q: "This city is very .......... It uses technology everywhere.", opts: ["bad", "ugly", "smart", "weak"], ans: "smart" },
+      { q: "We try to .......... crowding in Cairo because it is very busy.", opts: ["increase", "reduce", "help", "make"], ans: "reduce" },
+      { q: "People use .......... to build strong buildings.", opts: ["wood", "steel", "grass", "sand"], ans: "steel" },
+      { q: "Precious mineral resources like gold and copper are found ..........", opts: ["on trees", "in rivers", "under the earth", "in the sky"], ans: "under the earth" },
+      { q: ".......... is soft, shiny, and easy to shape, often used for coins and jewelry.", opts: ["Iron", "Copper", "Diamond", "Gold"], ans: "Gold" },
+      { q: ".......... is even more valuable than gold.", opts: ["Copper", "Iron", "Diamond", "Silver"], ans: "Diamond" },
+      { q: "Copper is a strong metal used for ..........", opts: ["jewelry", "electrical wires", "cars", "bridges"], ans: "electrical wires" },
+      { q: "What is iron mainly used to make because of its super strength?", opts: ["Necklaces", "Electrical wires", "Cars and bridges", "Coins"], ans: "Cars and bridges" },
+      { q: "Cotton is a natural resource used to make ..........", opts: ["jewelry", "fabric", "fuel", "buildings"], ans: "fabric" },
+      { q: "The big ship got stuck ..........", opts: ["in the sand", "in the thick, heavy mud", "on a rock", "in a shallow river"], ans: "in the thick, heavy mud" },
+      { q: ".......... land helps us grow food along the Nile and in the Delta region.", opts: ["Dry", "Rocky", "Fertile", "Sandy"], ans: "Fertile" },
+      { q: "The .......... provides sunlight, which is important for life.", opts: ["moon", "stars", "sun", "clouds"], ans: "sun" },
+      { q: "The big ship was trying to load .......... when it got stuck.", opts: ["passengers", "water", "cargo", "animals"], ans: "cargo" },
+      { q: ".......... is essential for drinking and farming.", opts: ["Wind", "Water", "Fossil fuel", "Soil"], ans: "Water" },
+      { q: ".......... is a mineral found in Egypt's deserts.", opts: ["Cotton", "Wheat", "Gold", "Water"], ans: "Gold" },
+      { q: "What does it mean to “give up”?", opts: ["To try harder", "To stop trying", "To win a game", "To share something"], ans: "To stop trying" },
+      { q: "Oil and natural gas are used to make ..........", opts: ["food", "clothes", "fuel and electricity", "water"], ans: "fuel and electricity" },
+      { q: "The Nile River is the most important .......... resource in Egypt.", opts: ["wind", "water", "sand", "oil"], ans: "water" },
+      { q: "Egypt's land along the Nile is .......... so we can grow food.", opts: ["fertile", "poor", "dry", "wise"], ans: "fertile" },
+      { q: "Natural resources like minerals help our country ..........", opts: ["sleep", "play", "write", "grow"], ans: "grow" },
+      { q: "Egypt's deserts contain many .......... such as gold and iron.", opts: ["companies", "crops", "minerals", "secrets"], ans: "minerals" },
+      { q: "This test is .......... than the last one.", opts: ["well", "better", "more good", "good"], ans: "better" },
+      { q: "She has .......... books than her brother.", opts: ["many", "more", "much", "most"], ans: "more" },
+      { q: "The movie was .......... than I expected.", opts: ["more exciting", "excited", "most exciting", "exciting"], ans: "more exciting" },
+      { q: "He is .......... at math than his sister.", opts: ["worse", "bad", "more bad", "the worst"], ans: "worse" },
+      { q: ".......... and natural gas are used to make fuel and electricity.", opts: ["Iron", "Oil", "Water", "Sand"], ans: "Oil" },
+      { q: "Iron is used to make strong ..........", opts: ["boxes", "cottages", "buildings", "cartons"], ans: "buildings" },
+      { q: "The .......... provides water for drinking and farming in Egypt.", opts: ["River Nile", "Red Sea", "Suez Canal", "desert"], ans: "River Nile" },
+      { q: ".......... is used to make beautiful jewelry.", opts: ["Iron", "Oil", "Natural gas", "Gold"], ans: "Gold" },
+      { q: ".......... are valuable natural substances found under the earth.", opts: ["Minerals", "Plants", "Rivers", "Forests"], ans: "Minerals" },
+      { q: "Gold is used to make coins and ..........", opts: ["clothes", "jewelry", "shoes", "books"], ans: "jewelry" },
+      { q: "Copper is often used in electrical ..........", opts: ["chairs", "wires", "toys", "bags"], ans: "wires" },
+      { q: ".......... are people who dig deep into the ground to get minerals.", opts: ["Farmers", "Miners", "Doctors", "Drivers"], ans: "Miners" },
+      { q: "The word “..........” means “to stop trying”.", opts: ["give up", "lazy", "rich", "hardworking"], ans: "give up" },
+      { q: "The .......... is a very big sea.", opts: ["canal", "ocean", "lake", "river"], ans: "ocean" }
+    ]
+
+    const reorderData = [
+      { id: 1, words: ["drink", "at", "I", "hot tea", "the coffee shop."], ans: "I drink hot tea at the coffee shop." },
+      { id: 2, words: ["serves", "fresh food", "delicious", "The restaurant."], ans: "The restaurant serves delicious fresh food." },
+      { id: 3, words: ["Egypt", "has", "resources", "natural", "many", "important."], ans: "Egypt has many important natural resources." },
+      { id: 4, words: ["Nile", "The", "River", "water", "a", "is", "vital", "source."], ans: "The Nile River is a vital water source." },
+      { id: 5, words: ["Water", "essential", "for", "is", "life."], ans: "Water is essential for life." }
+    ];
+
+    const punctuationData = [
+      { text: "farmers keep animals in the barns", ans: "Farmers keep animals in the barns." },
+      { text: "can you help me with this project", ans: "Can you help me with this project?" },
+      { text: "i will visit my grandmother on Sunday", ans: "I will visit my grandmother on Sunday." },
+      { text: "egypt has many important natural resources", ans: "Egypt has many important natural resources." },
+      { text: "gold is shiny valuable and soft", ans: "Gold is shiny valuable and soft." }
+    ];
+
+    function escapeSpeechText(value) {
+      return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function speakWord(word) {
+      if (!('speechSynthesis' in window)) {
+        alert('ميزة الاستماع غير مدعومة في هذا المتصفح.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.85;
+      utterance.pitch = 1;
+      const speak = () => {
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('en'));
+        if (englishVoice) utterance.voice = englishVoice;
+        window.speechSynthesis.speak(utterance);
+      };
+      if (window.speechSynthesis.getVoices().length === 0) {
+        window.speechSynthesis.addEventListener('voiceschanged', speak, { once: true });
+        setTimeout(() => {
+          if (window.speechSynthesis.pending || window.speechSynthesis.speaking) return;
+          window.speechSynthesis.removeEventListener('voiceschanged', speak);
+          speak();
+        }, 500);
+      } else {
+        speak();
+      }
+    }
+
+    // --- RENDER FUNCTIONS FOR VOCAB & SENTENCES ---
+    function renderVocabAndVerbs() {
+      // Unit 4 Words Grid
+      document.getElementById('u4-words-grid').innerHTML = unit4Vocab.map(w => `
+        <div class="bg-slate-800/80 p-2.5 sm:p-3 rounded-xl border border-slate-700 text-center hover:border-sky-400 transition">
+          <div class="flex items-center justify-center gap-2">
+            <span class="en-font font-bold text-sky-300 block text-xs sm:text-sm break-words">${w.en}</span>
+            <button type="button" onclick="speakWord('${escapeSpeechText(w.en)}')" aria-label="Listen to ${'${w.en}'}" title="اسمع الكلمة" class="shrink-0 w-7 h-7 rounded-full bg-sky-500/15 text-sky-300 hover:bg-sky-500 hover:text-white transition inline-flex items-center justify-center"><i class="fa-solid fa-volume-high text-xs"></i></button>
+          </div>
+          <span class="text-xs text-slate-300 block mt-0.5">${w.ar}</span>
+        </div>
+      `).join('');
+
+      // Unit 4 Reg Verbs
+      document.getElementById('u4-reg-verbs').innerHTML = u4RegVerbs.map(v => `
+        <div class="flex justify-between items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-700/80">
+          <span class="en-font font-bold text-slate-100 text-xs sm:text-sm">${v.pres} &rarr; ${v.past}</span>
+          <span class="text-slate-400 text-xs shrink-0">${v.ar}</span>
+        </div>
+      `).join('');
+
+      // Unit 4 Irreg Verbs
+      document.getElementById('u4-irreg-verbs').innerHTML = u4IrregVerbs.map(v => `
+        <div class="flex justify-between items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-700/80">
+          <span class="en-font font-bold text-amber-300 text-xs sm:text-sm">${v.pres} &rarr; ${v.past}</span>
+          <span class="text-slate-400 text-xs shrink-0">${v.ar}</span>
+        </div>
+      `).join('');
+
+      // Unit 5 Words Grid
+      document.getElementById('u5-words-grid').innerHTML = unit5Vocab.map(w => `
+        <div class="bg-slate-800/80 p-2.5 sm:p-3 rounded-xl border border-slate-700 text-center hover:border-amber-400 transition">
+          <div class="flex items-center justify-center gap-2">
+            <span class="en-font font-bold text-amber-300 block text-xs sm:text-sm break-words">${w.en}</span>
+            <button type="button" onclick="speakWord('${escapeSpeechText(w.en)}')" aria-label="Listen to ${'${w.en}'}" title="اسمع الكلمة" class="shrink-0 w-7 h-7 rounded-full bg-amber-500/15 text-amber-300 hover:bg-amber-500 hover:text-white transition inline-flex items-center justify-center"><i class="fa-solid fa-volume-high text-xs"></i></button>
+          </div>
+          <span class="text-xs text-slate-300 block mt-0.5">${w.ar}</span>
+        </div>
+      `).join('');
+
+      // Unit 5 Definitions
+      document.getElementById('u5-definitions').innerHTML = unit5Definitions.map(d => `
+        <div class="bg-slate-800/80 p-3.5 sm:p-4 rounded-2xl border border-amber-500/25 space-y-1.5">
+          <div class="flex justify-between items-center gap-2 flex-wrap">
+            <span class="en-font font-extrabold text-amber-300 text-xs sm:text-sm">${d.term}</span>
+            <span class="text-xs text-amber-200 font-bold">${d.ar}</span>
+          </div>
+          <p class="en-block text-xs text-slate-300 font-medium leading-relaxed">${d.def}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('u5-reg-verbs').innerHTML = u5RegVerbs.map(v => `
+        <div class="flex justify-between items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-700/80">
+          <span class="en-font font-bold text-slate-100 text-xs sm:text-sm">${v.pres} &rarr; ${v.past}</span>
+          <span class="text-slate-400 text-xs shrink-0">${v.ar}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('u5-irreg-verbs').innerHTML = u5IrregVerbs.map(v => `
+        <div class="flex justify-between items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-700/80">
+          <span class="en-font font-bold text-amber-300 text-xs sm:text-sm">${v.pres} &rarr; ${v.past}</span>
+          <span class="text-slate-400 text-xs shrink-0">${v.ar}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSentences() {
+      document.getElementById('u4-sentences-list').innerHTML = unit4Sentences.map(s => `
+        <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-2.5">
+          <span class="en-block font-bold text-slate-100 text-xs sm:text-sm leading-relaxed">${s.en}</span>
+          <span class="text-xs font-semibold text-sky-200 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700 shrink-0">${s.ar}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('u5-sentences-list').innerHTML = unit5Sentences.map(s => `
+        <div class="bg-slate-800/70 p-3.5 sm:p-4 rounded-2xl border border-slate-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-2.5">
+          <span class="en-block font-bold text-slate-100 text-xs sm:text-sm leading-relaxed">${s.en}</span>
+          <span class="text-xs font-semibold text-amber-200 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-700 shrink-0">${s.ar}</span>
+        </div>
+      `).join('');
+    }
+
+    // --- EXAM DATA AND RENDER ENGINE ---
+
+    // 1. Render Exam Listening
+    function renderExamListening() {
+      document.getElementById('exam-listening-container').innerHTML = listeningData.map((p, pIdx) => `
+        <div class="bg-slate-800/70 p-4 sm:p-5 rounded-2xl border border-slate-700 space-y-3">
+          <h4 class="font-bold text-brand-yellow text-xs sm:text-sm">${p.title}</h4>
+          <p class="en-block bg-slate-900 p-3 sm:p-3.5 rounded-xl border border-slate-700 text-xs sm:text-sm text-slate-200 leading-relaxed">${p.text}</p>
+          <div class="space-y-2">
+            ${p.questions.map((q, qIdx) => `
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-slate-900 p-3 rounded-xl border border-slate-700/80 gap-2.5">
+                <span class="en-block text-xs sm:text-sm font-bold text-slate-100">${q.q}</span>
+                <div class="flex gap-4 shrink-0">
+                  <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer text-emerald-300">
+                    <input type="radio" name="exam-tf-${pIdx}-${qIdx}" value="T" class="accent-emerald-400 w-4 h-4"> True
+                  </label>
+                  <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer text-rose-300">
+                    <input type="radio" name="exam-tf-${pIdx}-${qIdx}" value="F" class="accent-rose-400 w-4 h-4"> False
+                  </label>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 2. Render Exam Complete Texts
+    function renderExamComplete() {
+      document.getElementById('exam-complete-container').innerHTML = completeTextsData.map((t, tIdx) => `
+        <div class="bg-slate-800/70 p-4 sm:p-5 rounded-2xl border border-slate-700 space-y-3">
+          <div class="bg-amber-500/15 border border-amber-400/30 p-2.5 sm:p-3 rounded-xl text-center font-bold en-font text-xs sm:text-sm text-amber-200 leading-relaxed">
+            [ ${t.box.join('  -  ')} ]
+          </div>
+          <p class="en-block bg-slate-900 p-3.5 sm:p-4 rounded-xl border border-slate-700 text-slate-100 leading-loose text-xs sm:text-sm font-medium">
+            ${t.text.replace(/\[(\d+)\]/g, (match, p1) => `<input type="text" name="exam-comp-${tIdx}-${p1}" placeholder="(${p1})" class="en-font px-2 py-1 my-1 border-2 border-slate-600 focus:border-brand-yellow bg-slate-800 rounded-lg text-center font-bold text-white w-28 sm:w-36 mx-1 outline-none">`) }
+          </p>
+        </div>
+      `).join('');
+    }
+
+    // 3. Render Exam Grammar Brackets
+    function renderExamGrammar() {
+      const selectedPrep = grammarPrepSentences.slice(0, 10);
+      const selectedComp = grammarCompSentences.slice(0, 5);
+
+      let html = selectedPrep.map((q, i) => `
+        <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5">
+          <span class="en-block text-xs sm:text-sm font-bold text-slate-100">${i+1}. ${q.text}</span>
+          <input type="text" name="exam-gram-prep-${i}" placeholder="إجابتك..." class="en-font px-3 py-2 border border-slate-600 focus:border-brand-yellow bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-bold w-full sm:w-36 text-center outline-none shrink-0">
+        </div>
+      `).join('');
+
+      html += selectedComp.map((q, i) => `
+        <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5">
+          <span class="en-block text-xs sm:text-sm font-bold text-slate-100">${i+11}. ${q.text}</span>
+          <input type="text" name="exam-gram-comp-${i}" placeholder="إجابتك..." class="en-font px-3 py-2 border border-slate-600 focus:border-brand-yellow bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-bold w-full sm:w-40 text-center outline-none shrink-0">
+        </div>
+      `).join('');
+
+      document.getElementById('exam-grammar-container').innerHTML = html;
+    }
+
+    // 4. Render Exam MCQs
+    function renderExamMCQ() {
+      document.getElementById('exam-mcq-container').innerHTML = mcqQuestionsData.map((q, i) => `
+        <div class="bg-slate-800/70 p-4 rounded-xl border border-slate-700 space-y-2.5">
+          <p class="en-block font-extrabold text-slate-100 text-xs sm:text-sm">${i+1}. ${q.q}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.opts.map(opt => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-700 bg-slate-900 cursor-pointer text-xs sm:text-sm font-bold text-slate-200 en-font hover:border-brand-yellow transition">
+                <input type="radio" name="exam-mcq-${i}" value="${opt}" class="accent-brand-yellow w-4 h-4 shrink-0">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 5. Render Exam Reorder
+    function renderExamReorder() {
+      document.getElementById('exam-reorder-container').innerHTML = reorderData.map(r => `
+        <div class="bg-slate-800/70 p-4 rounded-xl border border-slate-700 space-y-2.5">
+          <p class="en-block text-xs sm:text-sm font-bold text-amber-300 leading-relaxed">[ ${r.words.join('  /  ')} ]</p>
+          <input type="text" name="exam-reorder-${r.id}" placeholder="اكتب الجملة مرتبة..." class="en-font w-full px-3.5 py-2.5 border border-slate-600 focus:border-brand-yellow bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-bold outline-none">
+        </div>
+      `).join('');
+    }
+
+    // 6. Render Exam Punctuation
+    function renderExamPunctuation() {
+      document.getElementById('exam-punct-container').innerHTML = punctuationData.map((p, i) => `
+        <div class="bg-slate-800/70 p-4 rounded-xl border border-slate-700 space-y-2.5">
+          <p class="en-block text-xs sm:text-sm font-bold text-slate-100">${i+1}. ${p.text}</p>
+          <input type="text" name="exam-punct-${i}" placeholder="اكتب الجملة كاملة مع الترقيم المناسب..." class="en-font w-full px-3.5 py-2.5 border border-slate-600 focus:border-brand-yellow bg-slate-900 text-white rounded-xl text-xs sm:text-sm font-bold outline-none">
+        </div>
+      `).join('');
+    }
+
+    // --- SUBMISSION & EVALUATION LOGIC ---
+
+    function cleanString(str) {
+      if (!str) return "";
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function checkPunctuationStrict(userAns, correctAns) {
+      if (!userAns) return false;
+      return userAns.trim() === correctAns.trim();
+    }
+
+    function submitFinalExam() {
+      let earnedScore = 0;
+      let totalMaxScore = 0;
+      let reportHTML = "";
+
+      // 1. Evaluate Listening (12 Items)
+      listeningData.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalMaxScore += 1;
+          const selected = document.querySelector(`input[name="exam-tf-${pIdx}-${qIdx}"]:checked`);
+          const userVal = selected ? selected.value : "لم يتم الحل";
+          const isCorrect = userVal === q.ans;
+          if (isCorrect) earnedScore += 1;
+
+          reportHTML += `
+            <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+              <p class="en-block font-bold text-slate-100">${q.q}</p>
+              <div class="flex flex-wrap justify-between items-center mt-1.5 gap-1">
+                <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal}</strong></span>
+                <span>الإجابة النموذجية: <strong class="text-emerald-300">${q.ans}</strong></span>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      // 2. Evaluate Complete Text
+      completeTextsData.forEach((t, tIdx) => {
+        Object.keys(t.answers).forEach(key => {
+          totalMaxScore += 1;
+          const inputEl = document.querySelector(`input[name="exam-comp-${tIdx}-${key}"]`);
+          const userVal = inputEl ? inputEl.value.trim() : "";
+          const correctVal = t.answers[key];
+          const isCorrect = cleanString(userVal) === cleanString(correctVal);
+          if (isCorrect) earnedScore += 1;
+
+          reportHTML += `
+            <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+              <p class="en-block font-bold text-slate-100">أكمل النص (${tIdx+1} - فراغ ${key}):</p>
+              <div class="flex flex-wrap justify-between items-center mt-1.5 gap-1">
+                <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal || 'فارغ'}</strong></span>
+                <span>الإجابة الصحيحة: <strong class="text-emerald-300">${correctVal}</strong></span>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      // 3. Evaluate Grammar
+      const selectedPrep = grammarPrepSentences.slice(0, 10);
+      selectedPrep.forEach((q, i) => {
+        totalMaxScore += 1;
+        const inputEl = document.querySelector(`input[name="exam-gram-prep-${i}"]`);
+        const userVal = inputEl ? inputEl.value.trim() : "";
+        const isCorrect = cleanString(userVal) === cleanString(q.ans);
+        if (isCorrect) earnedScore += 1;
+
+        reportHTML += `
+          <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+            <p class="en-block font-bold text-slate-100">${q.text}</p>
+            <div class="flex flex-wrap justify-between items-center mt-1.5 gap-1">
+              <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal || 'فارغ'}</strong></span>
+              <span>الإجابة الصحيحة: <strong class="text-emerald-300">${q.ans}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      const selectedComp = grammarCompSentences.slice(0, 5);
+      selectedComp.forEach((q, i) => {
+        totalMaxScore += 1;
+        const inputEl = document.querySelector(`input[name="exam-gram-comp-${i}"]`);
+        const userVal = inputEl ? inputEl.value.trim() : "";
+        const isCorrect = cleanString(userVal) === cleanString(q.ans);
+        if (isCorrect) earnedScore += 1;
+
+        reportHTML += `
+          <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+            <p class="en-block font-bold text-slate-100">${q.text}</p>
+            <div class="flex flex-wrap justify-between items-center mt-1.5 gap-1">
+              <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal || 'فارغ'}</strong></span>
+              <span>الإجابة الصحيحة: <strong class="text-emerald-300">${q.ans}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      // 4. Evaluate MCQs
+      mcqQuestionsData.forEach((q, i) => {
+        totalMaxScore += 1;
+        const selected = document.querySelector(`input[name="exam-mcq-${i}"]:checked`);
+        const userVal = selected ? selected.value : "لم يتم الاختيار";
+        const isCorrect = userVal === q.ans;
+        if (isCorrect) earnedScore += 1;
+
+        reportHTML += `
+          <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+            <p class="en-block font-bold text-slate-100">${q.q}</p>
+            <div class="flex flex-wrap justify-between items-center mt-1.5 gap-1">
+              <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal}</strong></span>
+              <span>الإجابة الصحيحة: <strong class="text-emerald-300">${q.ans}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      // 5. Evaluate Reorder
+      reorderData.forEach(r => {
+        totalMaxScore += 1;
+        const inputEl = document.querySelector(`input[name="exam-reorder-${r.id}"]`);
+        const userVal = inputEl ? inputEl.value.trim() : "";
+        const isCorrect = cleanString(userVal) === cleanString(r.ans);
+        if (isCorrect) earnedScore += 1;
+
+        reportHTML += `
+          <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+            <p class="en-block font-bold text-slate-300">ترتيب: [ ${r.words.join(' / ')} ]</p>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-1.5 gap-1">
+              <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal || 'فارغ'}</strong></span>
+              <span>الترتيب الصحيح: <strong class="text-emerald-300">${r.ans}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      // 6. Evaluate Punctuation (Strict Check)
+      punctuationData.forEach((p, i) => {
+        totalMaxScore += 1;
+        const inputEl = document.querySelector(`input[name="exam-punct-${i}"]`);
+        const userVal = inputEl ? inputEl.value.trim() : "";
+        const isCorrect = checkPunctuationStrict(userVal, p.ans);
+        if (isCorrect) earnedScore += 1;
+
+        reportHTML += `
+          <div class="p-3 sm:p-3.5 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/50 border-rose-500/40'}">
+            <p class="en-block font-bold text-slate-100">علامات الترقيم: ${p.text}</p>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-1.5 gap-1">
+              <span>إجابتك: <strong class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${userVal || 'فارغ'}</strong></span>
+              <span>الترقيم الصحيح والدقيق: <strong class="text-emerald-300">${p.ans}</strong></span>
+            </div>
+          </div>
+        `;
+      });
+
+      // Calculate Percentages
+      const percentage = Math.round((earnedScore / totalMaxScore) * 100);
+
+      // Render Header Badges
+      document.getElementById('final-score-header').innerText = `${percentage}%`;
+      document.getElementById('exam-status-text').innerText = "تم التسليم بنجاح";
+
+      // Render Report Box
+      document.getElementById('report-score-num').innerText = earnedScore;
+      document.getElementById('report-total-num').innerText = totalMaxScore;
+      document.getElementById('report-percentage').innerText = `(${percentage}%)`;
+
+      const ratingBadge = document.getElementById('result-rating-badge');
+      const msgEl = document.getElementById('report-feedback-msg');
+
+      if (percentage >= 90) {
+        ratingBadge.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-emerald-500/20 text-emerald-300";
+        ratingBadge.innerText = "ممتاز جداً - Excellent! ⭐⭐⭐⭐⭐";
+        msgEl.innerText = "أداء رائع ومميز! استطعت حل معظم أسئلة كتاب فايف ستارز بنجاح باهر.";
+      } else if (percentage >= 75) {
+        ratingBadge.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-sky-500/20 text-sky-300";
+        ratingBadge.innerText = "جيد جداً - Very Good! 👍";
+        msgEl.innerText = "عمل جيد! راجع الأخطاء الموضحة باللون الأحمر لتصل إلى الدرجة النهائية 100%.";
+      } else {
+        ratingBadge.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-black bg-amber-500/20 text-amber-300";
+        ratingBadge.innerText = "تحتاج للمزيد من المراجعة - Good Try!";
+        msgEl.innerText = "ننصحك بإعادة قراءة المفردات والجمل وقواعد الجرامر ثم إعادة إرسال الاختبار مرة أخرى.";
+      }
+
+      document.getElementById('report-details-list').innerHTML = reportHTML;
+
+      const reportBox = document.getElementById('exam-result-report');
+      reportBox.classList.remove('hidden');
+      reportBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // --- THEME TOGGLE (NIGHT MODE DEFAULT) ---
+    function updateThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (isDark) {
+        document.body.classList.remove('bg-slate-100', 'text-slate-800');
+        document.body.classList.add('bg-slate-950', 'text-slate-100');
+        if (icon) icon.className = 'fa-solid fa-sun text-amber-400';
+        if (label) label.innerText = 'الوضع النهاري';
+      } else {
+        document.body.classList.remove('bg-slate-950', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-800');
+        if (icon) icon.className = 'fa-solid fa-moon text-indigo-400';
+        if (label) label.innerText = 'الوضع الليلي';
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('fiveStarsTheme', isDark ? 'dark' : 'light');
+      updateThemeUI();
+    }
+
+    // --- TAB NAVIGATION ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('tab-active'));
+
+      document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+      document.getElementById(`tab-${tabId}`).classList.add('tab-active');
+    }
+
+    // --- INIT ---
+    window.onload = function() {
+      updateThemeUI();
+      renderVocabAndVerbs();
+      renderSentences();
+      renderExamListening();
+      renderExamComplete();
+      renderExamGrammar();
+      renderExamMCQ();
+      renderExamReorder();
+      renderExamPunctuation();
+    };
+  </script>
+</body>
+</html>
